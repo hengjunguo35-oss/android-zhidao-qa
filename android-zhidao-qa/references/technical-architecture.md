@@ -1,6 +1,6 @@
 # 技术实现说明：知到/智慧树问答区自动化
 
-文档版本：1.3.0（随 Skill `android-zhidao-qa` 1.3.0 提供）
+文档版本：1.4.0（随 Skill `android-zhidao-qa` 1.4.0 提供）
 
 ## 1. 文档范围
 
@@ -385,6 +385,7 @@ android-zhidao-qa/
     example-question-banks.md
     prompt-templates.md
     technical-architecture.md
+    token-cost.md
     troubleshooting.md
   scripts/
     zhidao-qa.cmd

@@ -75,6 +75,23 @@ cd .\android-zhidao-qa
 
 问题文件为 UTF-8，一行一题，以问号结尾。连续操作 10–14 条左右可能遇到图形验证；脚本会停下并输出续跑位置。
 
+## Token 消耗与费用（估算）
+
+按 **2026-12-17** 的 DeepSeek 官方价格，使用 `deepseek-flash` 完成一次“50 条回答 + 50 条提问”的估算（详见 [Token 消耗与费用估算](./android-zhidao-qa/references/token-cost.md)）：
+
+官方单价（人民币 / 百万 tokens，空闲 / 高峰）：输入缓存命中 **¥0.02 / ¥0.04**，输入缓存未命中 **¥1 / ¥2**，输出 **¥4 / ¥8**。
+
+| 场景 | 累计输入 | 其中新输入 | 输出 | 空闲时段 | 高峰时段 |
+|---|---:|---:|---:|---:|---:|
+| 轻量批处理 | 约 2.4M | 约 0.15M | 约 25k | 约 ¥0.3 | 约 ¥0.6 |
+| 常规 | 约 9M | 约 0.25M | 约 60k | 约 ¥0.7 | 约 ¥1.3 |
+| 重度长会话 | 约 30M | 约 0.5M | 约 120k | 约 ¥1.6 | 约 ¥3.1 |
+
+- 累计输入包含每轮重新发送的上下文；DeepSeek 可能自动缓存命中，实际费用主要由 Agent 循环次数、截图数量、缓存命中率和峰谷时段决定。
+- Skill 自身文档：`SKILL.md` 约 5.3k tokens；全部 references 合计约 16.5k tokens（按官方“中文字符 ≈ 0.6 token”粗估）。
+- `deepseek-v4-pro` 同 Token 结构的空闲价格约为 `deepseek-flash` 的 4.5–5 倍；但官方目前只标注 `deepseek-flash` 支持图像理解，模型直接读截图/验证码应使用 Flash。
+- 以上为估算，不是官方报价；实际以 DeepSeek API 的 `usage` 和账单为准，价格可能有变。
+
 ## 常用命令
 
 | 命令 | 说明 |
@@ -95,6 +112,7 @@ cd .\android-zhidao-qa
 - [SKILL.md](./android-zhidao-qa/SKILL.md)：Skill 的完整说明与操作流程（含平台无关说明）
 - [技术实现文档](./android-zhidao-qa/references/technical-architecture.md)：架构、ADB/输入法、状态机、坐标、验证与限制
 - [CLI 参考](./android-zhidao-qa/references/cli-reference.md)：命令、参数、返回值与断点续跑
+- [Token 消耗与费用估算](./android-zhidao-qa/references/token-cost.md)：DeepSeek 官方价格、任务估算与省 Token 建议
 - [提示词模板](./android-zhidao-qa/references/prompt-templates.md)：操作提示词、答题/出题提示词
 - [示例问题库](./android-zhidao-qa/references/example-question-banks.md)：三门课程的示例题（不是范围限制）
 - [排查清单](./android-zhidao-qa/references/troubleshooting.md)

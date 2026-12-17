@@ -3,7 +3,7 @@ name: android-zhidao-qa
 description: 通过 USB ADB 在安卓手机上操作“知到/智慧树”App 中**任意课程**的问答区，批量回答问题、发布问题（例如 50 条回答 + 50 条提问），也可用于问答区的任意点击、输入、截图、滚动等操作。内含可直接运行的 PowerShell 命令行脚本、中文输入辅助软件 ADB Keyboard 的 APK 与下载地址、开发者模式/USB 调试开启步骤、界面坐标、循环操作、安全验证处理方法和示例问题库。仅适用于安卓手机，不适用于 iPhone；不绑定特定 Agent 平台，只要运行环境能执行本机 PowerShell/ADB 命令并查看截图即可使用，DeepSeek Harness 只是其中一种已适配环境。当用户要求“操控手机答题/提问”“把某门课也答完”“再给我提 N 个问题”“继续复用刚才的方法”时使用。
 whenToUse: 用户要通过电脑控制 USB 连接的安卓手机，在知到/智慧树 App 的任意课程问答区批量回答问题、批量发布问题，或在问答区做点击/输入/截图等操作。
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   display_name: "安卓手机·知到问答批量操作"
 ---
 
@@ -59,6 +59,8 @@ cd "<本技能目录>"
 完整命令说明、返回格式和示例见 `references/cli-reference.md`。**Agent 使用本技能时，直接运行这些命令即可，不需要手工复制坐标。**
 
 注意：课程问答页是 WebView/H5，普通 UI 树通常读不到题干；Agent 需要能查看截图（`shot` 返回的 PNG）。如果 Agent 没有看图能力，应先请用户提供题目文字，或改用有视觉能力的环境。
+
+**Token 费用：** 固定文档本身约 5.3k–16.5k tokens；费用主要来自 Agent 多轮调用、截图和长上下文。`deepseek-flash` 执行一次“50 条回答 + 50 条提问”任务时，按常见 Agent 循环估算约 **¥0.3–¥1.6（空闲时段）/ ¥0.6–¥3.1（高峰时段）**，详见 `references/token-cost.md`（价格基准 2026-12-17，可能变动，以官方账单为准）。
 
 ## 0. 强制前置：打开开发者模式与 USB 调试
 
@@ -355,6 +357,7 @@ android-zhidao-qa/
   references/
     cli-reference.md           # 可执行 CLI 的完整命令、返回格式和续跑方式
     technical-architecture.md  # 技术实现文档：架构、状态机、输入法、坐标、验证与脱敏
+    token-cost.md              # Token 消耗与 DeepSeek 价格估算（含假设和节省建议）
     prompt-templates.md        # 用户指令、主提示词、出题/答题提示词、汇报模板
     example-question-banks.md  # 军事理论/大学语文/中共党史各 50 题示例题库（不限课程）
     troubleshooting.md         # 连接、输入、验证码、误触的排查清单
