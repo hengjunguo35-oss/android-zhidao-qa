@@ -88,8 +88,8 @@ cd .\android-zhidao-qa
 | 重度长会话 | 约 30M | 约 0.5M | 约 120k | 约 ¥1.6 | 约 ¥3.1 |
 
 - 累计输入包含每轮重新发送的上下文；DeepSeek 可能自动缓存命中，实际费用主要由 Agent 循环次数、截图数量、缓存命中率和峰谷时段决定。
-- Skill 自身文档：`SKILL.md` 约 5.3k tokens；全部 references 合计约 16.5k tokens（按官方“中文字符 ≈ 0.6 token”粗估）。
-- `deepseek-v4-pro` 同 Token 结构的空闲价格约为 `deepseek-flash` 的 4.5–5 倍；但官方目前只标注 `deepseek-flash` 支持图像理解，模型直接读截图/验证码应使用 Flash。
+- Skill 自身文档：`SKILL.md` 约 5.5k tokens；全部 references 合计约 18.0k tokens（按官方“中文字符 ≈ 0.6 token”粗估）。
+- `deepseek-v4-pro` 同 Token 结构的空闲价格约为 `deepseek-flash` 的 4.5–5.3 倍；但官方目前只标注 `deepseek-flash` 支持图像理解，模型直接读截图/验证码应使用 Flash。
 - 以上为估算，不是官方报价；实际以 DeepSeek API 的 `usage` 和账单为准，价格可能有变。
 
 ## 常用命令
